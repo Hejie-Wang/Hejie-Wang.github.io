@@ -6,6 +6,7 @@ description: 在使用 Claude Code / Codex / Harness 过程中，发现 WSL 侧�
   WSL
 permalink: /2026/08/15/Agent-and-Sandbox/
 render_with_liquid: false
+cover: /assets/img/blog/covers/agent-sandbox.webp
 ---
 
 <p><img src="/assets/img/blog/Agent-and-Sandbox/image-2.png"></p>

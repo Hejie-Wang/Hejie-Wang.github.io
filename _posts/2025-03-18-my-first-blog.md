@@ -6,6 +6,7 @@ description: 个人采取的搭建方式为：Github+picgo搭建博客图床 网
   wind
 permalink: /2025/03/18/My first blog/
 render_with_liquid: false
+last_modified_at: "2025-03-18T05:36:22.493Z"
 ---
 
 <h1 id="第一篇博客："><a href="#第一篇博客：" class="headerlink" title="第一篇博客："></a>第一篇博客：</h1><h2 id="丁伟的毕业论文（bushi）"><a href="#丁伟的毕业论文（bushi）" class="headerlink" title="丁伟的毕业论文（bushi）"></a><del>丁伟的毕业论文</del>（bushi）</h2><h2 id="如何完善自己的个人博客："><a href="#如何完善自己的个人博客：" class="headerlink" title="如何完善自己的个人博客："></a>如何完善自己的个人博客：</h2><h3 id="一、选择便捷图片上传—从图床做起"><a href="#一、选择便捷图片上传—从图床做起" class="headerlink" title="一、选择便捷图片上传—从图床做起"></a>一、选择便捷图片上传—从图床做起</h3><p><img src="https://cdn.jsdelivr.net/gh/Hejie-Wang/blog-image@master/img/202503180712900.webp"></p>
@@ -50,7 +51,7 @@ render_with_liquid: false
 <p>yaml</p>
 <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">marked:</span></span><br><span class="line">  <span class="attr">smartypants:</span> <span class="literal">false</span>  <span class="comment"># 禁用自动转换引号</span></span><br></pre></td></tr></table></figure></li>
 </ol>
-<h3 id=""><a href="#" class="headerlink" title=""></a></h3><h4 id="3-具体操作："><a href="#3-具体操作：" class="headerlink" title="3. 具体操作："></a>3. 具体操作：</h4><p><a target="_blank" rel="noopener" href="https://butterfly.js.org/">butterfly作者详细指导如何实现个人博客</a></p>
+<h4 id="3-具体操作："><a href="#3-具体操作：" class="headerlink" title="3. 具体操作："></a>3. 具体操作：</h4><p><a target="_blank" rel="noopener" href="https://butterfly.js.org/">butterfly作者详细指导如何实现个人博客</a></p>
 <table>
 <thead>
 <tr>

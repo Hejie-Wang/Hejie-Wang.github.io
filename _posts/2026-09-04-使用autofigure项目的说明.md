@@ -11,6 +11,7 @@ tags:
 permalink: /2026/09/04/使用autofigure项目的说明/
 render_with_liquid: false
 math: true
+cover: /assets/img/blog/covers/autofigure.webp
 ---
 
 ## 项目介绍

@@ -1,0 +1,80 @@
+<aside class="blog-sidebar" aria-label="博客侧栏">
+  <section class="blog-profile">
+    <a href="{{ '/' | relative_url }}" class="blog-profile-name">
+      <img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" width="44" height="44" alt="" loading="lazy">
+      <span><strong>王赫杰</strong><small>风声赫立的博客</small></span>
+    </a>
+    <div class="blog-profile-counts">
+      <a href="{{ '/blog/#blog-posts' | relative_url }}"><strong>{{ site.posts.size }}</strong> 文章</a>
+      <a href="{{ '/blog/#blog-filters' | relative_url }}"><strong>{{ site.categories.size }}</strong> 分类</a>
+      <a href="{{ '/blog/#blog-filters' | relative_url }}"><strong>{{ site.tags.size }}</strong> 标签</a>
+    </div>
+    <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub <span aria-hidden="true">↗</span></a>
+  </section>
+
+  {% if site.blog_announcement %}
+    <section class="blog-announcement">
+      <h2>公告</h2>
+      {{ site.blog_announcement | markdownify }}
+    </section>
+  {% endif %}
+
+  <div class="blog-side-sections">
+    {% if include.toc and include.toc contains '<a ' %}
+      <details class="blog-toc-panel" open>
+        <summary>目录</summary>
+        <nav class="blog-toc" aria-label="文章目录" data-blog-toc>{{ include.toc }}</nav>
+      </details>
+    {% endif %}
+
+    <section>
+      <h2>最新文章</h2>
+      <ul class="blog-side-list">
+        {% for recent in site.posts limit: 5 %}
+          <li><a href="{{ recent.url | relative_url }}">{{ recent.title | escape }}</a><time datetime="{{ recent.date | date: '%F' }}">{{ recent.date | date: '%F' }}</time></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    {% unless include.article %}
+      <section>
+        <h2>分类</h2>
+        <ul class="blog-side-list">
+          {% assign groups = site.categories %}
+          {% for group in groups %}
+            <li><a href="{{ group[0] | slugify | prepend: '/blog/category/' | append: '/' | relative_url }}">{{ group[0] | escape }}</a><span>{{ group[1].size }}</span></li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>标签</h2>
+        <div class="blog-chips">
+          {% assign groups = site.tags %}
+          {% for group in groups %}
+            <a href="{{ group[0] | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}">{{ group[0] | escape }}</a>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section>
+        <h2>归档</h2>
+        <ul class="blog-side-list">
+          {% assign groups = site.posts | group_by_exp: 'post', "post.date | date: '%Y-%m'" %}
+          {% for group in groups %}
+            <li><a href="{{ '/blog/' | relative_url }}?period={{ group.name }}#blog-posts">{{ group.name }}</a><span>{{ group.items.size }} 篇</span></li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>网站信息</h2>
+        <ul class="blog-side-list">
+          <li><span>文章总数</span><span>{{ site.posts.size }} 篇</span></li>
+          <li><span>最近发布</span><time datetime="{{ site.posts.first.date | date: '%F' }}">{{ site.posts.first.date | date: '%F' }}</time></li>
+          <li><a href="{{ '/feed.xml' | relative_url }}">RSS 订阅</a></li>
+        </ul>
+      </section>
+    {% endunless %}
+  </div>
+</aside>

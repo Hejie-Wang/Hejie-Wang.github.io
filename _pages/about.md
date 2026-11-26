@@ -1,25 +1,12 @@
 ---
-layout: about
+layout: academic-home
 title: 首页
 permalink: /
-subtitle: 西北工业大学航空学院 · 飞行器控制与信息工程
-profile:
-  align: right
-  image: prof_pic.jpg
-  image_circular: false
-  more_info: <p>中国 · 西安</p>
-selected_papers: false
-social: true
-announcements:
-  enabled: false
-latest_posts:
-  enabled: true
-  scrollable: false
-  limit: 3
+subtitle: 西北工业大学航空学院 · 控制科学与工程
 ---
 
-我是王赫杰（Hejie Wang），2024 年进入西北工业大学航空学院，主修飞行器控制与信息工程。我关注机器人与自主系统控制，研究兴趣包括无人机感知、规划与控制、计算机视觉，以及决策与调度。
+我于 2024 年进入西北工业大学航空学院，主修控制科学与工程。我的研究兴趣是机器人与自主系统控制，尤其关注无人机的软件与算法设计。
 
-我正在研究量子计算辅助的大规模自动导引车（AGV）调度，负责设计数值仿真实验，对比量子—经典混合方法与启发式、学习型算法。此前，我参与了基于信息熵的多无人机自适应编队控制项目。我希望在博士阶段继续研究机器人与自主系统，探索人工智能在其中的应用。
+目前，我在研究量子计算辅助的大规模自动导引车（AGV）调度，负责设计对比实验，并用数值仿真平台评估启发式算法和学习型算法。此前，我参与国家级大学生创新创业训练计划，开发了面向多无人机协同探索的自适应编队控制系统，在编队控制中使用信息熵。
 
-[研究项目]({{ '/projects/' | relative_url }}) · [学术履历]({{ '/cv/' | relative_url }}) · [博客]({{ '/blog/' | relative_url }})
+本科期间，我曾获国家奖学金、西北工业大学一等奖学金，并获评学业成绩优秀学生。我计划在机器人与自主系统方向攻读博士学位，研究人工智能与机器人技术的交叉问题。

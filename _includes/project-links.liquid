@@ -1,0 +1,18 @@
+{% capture project_links -%}
+  {% for link in include.links -%}
+    {% assign url = link.url | strip -%}
+    {% assign label = link.label | strip -%}
+    {% assign root = url | slice: 0, 1 -%}
+    {% assign https = url | slice: 0, 8 -%}
+    {% assign http = url | slice: 0, 7 -%}
+    {% if label != '' and url != '' -%}
+      {% if root == '/' or https == 'https://' or http == 'http://' -%}
+        <li><a href="{{ url | relative_url | escape }}">{{ label | escape }}</a></li>
+      {% endif -%}
+    {% endif -%}
+  {% endfor -%}
+{%- endcapture %}
+{% assign project_links = project_links | strip %}
+{% if project_links != '' %}
+  <ul class="academic-project-links">{{ project_links }}</ul>
+{% endif %}

@@ -1,14 +1,18 @@
 ---
 layout: page
-title: 学术履历
+title: 教育经历
 permalink: /cv/
 nav: true
 nav_order: 2
+_styles: |
+  .post article h2 {
+    font-size: var(--academic-entry-heading-size);
+  }
 ---
 
 ## 教育与访学
 
-- **西北工业大学航空学院** · 飞行器控制与信息工程，本科，2024 年 9 月起
+- **西北工业大学航空学院** · 控制科学与工程，本科，2024 年 9 月起
 - **慕尼黑工业大学** · 访学，2025 年 7 月 20 日至 8 月 10 日
 
 ## 实习

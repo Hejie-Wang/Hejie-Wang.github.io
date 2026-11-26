@@ -155,6 +155,7 @@ collections:
     output: true
   projects:
     output: true
+    permalink: /projects/:name/
 
 # -----------------------------------------------------------------------------
 # Jekyll settings
@@ -230,6 +231,11 @@ plugins:
   - al_rtl
 
 defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      toc: true
   - scope:
       path: "assets"
     values:
