@@ -1,8 +1,9 @@
-name: Build and deploy Hexo
+name: Build and deploy Jekyll (al-folio)
 
 on:
   push:
     branches:
+      - main
       - master
   workflow_dispatch:
 
@@ -22,25 +23,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
         with:
-          node-version: 20
-          cache: npm
+          ruby-version: '3.3'
+          bundler-cache: true
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Build site
+        run: bundle exec jekyll build --trace
+        env:
+          JEKYLL_ENV: production
 
-      - name: Generate site
-        run: npm run generate
-
-      - name: Upload Pages artifact
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: _site
 
   deploy:
     needs: build

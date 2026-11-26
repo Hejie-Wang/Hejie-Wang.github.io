@@ -1,3 +1,12 @@
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+.bundle/
+vendor/bundle/
+.legacy-hexo/
+.github/_migrate/
+.migration/
 node_modules/
 public/
 .deploy_git/
@@ -7,3 +16,4 @@ public/
 .dsh-acl-recovery/
 db.json
 *.vsix
+vendor/cache/

@@ -1,0 +1,5 @@
+---
+permalink: /archives/
+redirect_to: /blog/
+sitemap: false
+---
