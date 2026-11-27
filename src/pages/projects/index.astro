@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectLinks from '../../components/ProjectLinks.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="研究项目">
+  <h1>研究项目</h1>
+  <ul class="entry-list">
+    {projects.map(({ id, data }) => (
+      <li>
+        <p class="meta">{data.topic}</p>
+        <h2><a href={`/projects/${id}/`}>{data.title}</a></h2>
+        <p class="meta">{data.dates} · {data.role}</p>
+        <p>{data.summary}</p>
+        <ProjectLinks links={data.links} />
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

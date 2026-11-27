@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { listPosts, topicSlug } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await listPosts();
+  const filters = new Map<string, { label: string; posts: typeof posts }>();
+  const years = [...new Set(posts.map(({ data }) => data.date.slice(0, 4)))];
+
+  function add(filter: string, label: string, post: (typeof posts)[number]) {
+    const group = filters.get(filter) ?? { label, posts: [] };
+    if (!group.posts.includes(post)) group.posts.push(post);
+    filters.set(filter, group);
+  }
+
+  for (const post of posts) {
+    const [year, month] = post.data.date.split('-');
+    add(year, year, post);
+    add(`${year}/${month}`, `${year}-${month}`, post);
+    for (const category of post.data.categories) add(`category/${topicSlug(category)}`, category, post);
+    for (const tag of post.data.tags) add(`tag/${topicSlug(tag)}`, tag, post);
+  }
+
+  return [
+    { params: { filter: undefined }, props: { label: '博客', posts, years } },
+    ...Array.from(filters, ([filter, group]) => ({ params: { filter }, props: { ...group, years } })),
+  ];
+}
+
+const { label, posts, years } = Astro.props;
+const filtered = Boolean(Astro.params.filter);
+---
+
+<BaseLayout title={label} section="/blog/">
+  {filtered && <p class="back"><a href="/blog/">← 全部文章</a></p>}
+  <h1>{label}</h1>
+  <nav class="archive" aria-label="按年份浏览">
+    {years.map((year) => <a href={`/blog/${year}/`} aria-current={Astro.params.filter === year ? 'page' : undefined}>{year}</a>)}
+  </nav>
+  <ul class="entry-list blog-list" id="blog-posts">
+    {posts.map(({ data }) => (
+      <li>
+        <time class="meta" datetime={data.date}>{data.date}</time>
+        <h2><a href={data.permalink}>{data.title}</a></h2>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

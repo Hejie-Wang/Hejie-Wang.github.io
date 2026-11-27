@@ -8,7 +8,10 @@ vendor/bundle/
 .github/_migrate/
 .migration/
 node_modules/
-public/
+/public/*
+!/public/astro/
+/dist/
+/.astro/
 .deploy_git/
 .hexo-runtime/
 .claude/

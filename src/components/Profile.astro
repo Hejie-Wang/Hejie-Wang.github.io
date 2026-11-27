@@ -1,0 +1,18 @@
+---
+import { getEntry } from 'astro:content';
+import { SITE } from '../config/site';
+
+const bio = await getEntry('bio', 'bio');
+if (!bio) throw new Error('Missing src/content/bio.md');
+---
+
+<aside class="profile">
+  <img src={bio.data.avatar} alt={SITE.name} width="132" height="132" />
+  <strong>{SITE.name}</strong>
+  <p>{bio.data.affiliation}</p>
+  <div class="profile-links">
+    <a href={`mailto:${SITE.email}`}>邮箱</a>
+    <a href={SITE.github}>GitHub</a>
+    <a href="/feed.xml">RSS</a>
+  </div>
+</aside>

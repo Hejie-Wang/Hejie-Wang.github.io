@@ -1,4 +1,4 @@
-name: Build and deploy Jekyll (al-folio)
+name: Build and deploy Astro
 
 on:
   push:
@@ -23,24 +23,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          ruby-version: '3.3'
-          bundler-cache: true
+          node-version: '24'
+          cache: npm
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Install dependencies
+        run: npm ci
+
       - name: Build site
-        run: bundle exec jekyll build --trace
-        env:
-          JEKYLL_ENV: production
+        run: npm run build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
 
   deploy:
     needs: build

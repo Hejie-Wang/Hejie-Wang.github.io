@@ -1,5 +1,0 @@
----
-permalink: /tags/
-redirect_to: /blog/
-sitemap: false
----

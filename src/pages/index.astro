@@ -1,0 +1,21 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const bio = await getEntry('bio', 'bio');
+if (!bio) throw new Error('Missing src/content/bio.md');
+const { Content } = await render(bio);
+---
+
+<BaseLayout title="首页">
+  <h1>个人简介</h1>
+  <div class="prose"><Content /></div>
+  <section class="home-section">
+    <h2>近期动态</h2>
+    <ul class="updates">
+      {bio.data.updates.map(({ date, text }) => (
+        <li><time datetime={date}>{date}</time><span>{text}</span></li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
