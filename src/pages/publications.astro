@@ -1,0 +1,13 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const entry = await getEntry('pages', 'publications');
+if (!entry) throw new Error('Missing src/content/publications.md');
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={entry.data.title}>
+  <h1>{entry.data.title}</h1>
+  <div class="prose"><Content /></div>
+</BaseLayout>

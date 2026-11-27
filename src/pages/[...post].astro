@@ -15,8 +15,8 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description} section="/blog/">
-  <p class="back"><a href="/blog/">← 博客</a></p>
+<BaseLayout title={entry.data.title} description={entry.data.description} section="/notes/">
+  <p class="back"><a href="/notes/">← 笔记</a></p>
   <article>
     <h1>{entry.data.title}</h1>
     <p class="meta"><time datetime={entry.data.date}>{entry.data.date}</time></p>

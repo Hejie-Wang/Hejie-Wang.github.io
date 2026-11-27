@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import ProjectLinks from '../../components/ProjectLinks.astro';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectLinks from '../components/ProjectLinks.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---

@@ -7,7 +7,7 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { label: '首页', href: '/' },
-  { label: '教育经历', href: '/cv/' },
-  { label: '研究项目', href: '/projects/' },
-  { label: '博客', href: '/blog/' },
+  { label: '研究', href: '/research/' },
+  { label: '笔记', href: '/notes/' },
+  { label: '关于我', href: '/about/' },
 ];

@@ -8,7 +8,6 @@ const redirects = JSON.parse(readFileSync(new URL('./src/config/redirects.json',
 
 export default defineConfig({
   site: 'https://hejie-wang.github.io',
-  publicDir: './public/astro',
   redirects,
   markdown: {
     processor: unified({

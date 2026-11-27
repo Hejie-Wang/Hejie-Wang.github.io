@@ -20,11 +20,16 @@ npm run dev
 | 位置 | 内容 |
 | --- | --- |
 | `src/content/bio.md` | 个人简介、头像、院校和近期动态 |
-| `src/content/cv.md` | 教育、访学、实习和奖项 |
+| `src/content/about.md` | 教育、访学、实习和奖项 |
 | `src/content/projects/` | 项目简介、排序和资源链接 |
-| `src/content/posts/` | 技术笔记及文章元数据 |
+| `src/content/notes/` | 技术笔记及文章元数据 |
+| `src/pages/` | 首页、研究、笔记和关于页等路由 |
+| `src/components/` | 导航、页脚、文章摘要等公共组件 |
+| `src/styles/global.css` | 全站样式 |
 | `src/config/site.ts` | 网站名称、联系方式和主导航 |
-| `public/astro/assets/` | 照片、博客配图和可下载文件 |
+| `public/assets/` | 照片、博客配图和现有附件 |
+
+如有公开版简历，可将 PDF 放在 `public/files/cv.pdf`，然后在 `src/content/about.md` 添加指向 `/files/cv.pdf` 的链接。
 
 新增博客时，参考现有文章填写 `title`、`date` 和唯一的 `permalink`。日期使用 `YYYY-MM-DD`，网址以斜杠开头和结尾。站内图片和附件使用 `/assets/` 开头的链接。行内公式使用单个美元符号，独立公式块使用一对双美元符号。
 

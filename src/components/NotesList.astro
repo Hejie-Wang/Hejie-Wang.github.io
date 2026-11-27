@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PostCard from './PostCard.astro';
+
+interface Props {
+  posts: CollectionEntry<'notes'>[];
+  years: string[];
+  activeYear?: string;
+}
+
+const { posts, years, activeYear } = Astro.props;
+---
+
+<nav class="archive" aria-label="按年份浏览">
+  {years.map((year) => <a href={`/blog/${year}/`} aria-current={activeYear === year ? 'page' : undefined}>{year}</a>)}
+</nav>
+<ul class="entry-list blog-list" id="blog-posts">
+  {posts.map(({ data }) => <PostCard post={data} />)}
+</ul>

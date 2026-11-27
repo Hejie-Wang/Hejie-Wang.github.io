@@ -12,7 +12,7 @@ const bio = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: glob({ pattern: '{cv,publications}.md', base: './src/content' }),
+  loader: glob({ pattern: '{about,publications}.md', base: './src/content' }),
   schema: z.object({ title: z.string() }),
 });
 
@@ -29,8 +29,8 @@ const projects = defineCollection({
   }),
 });
 
-const posts = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/posts' }),
+const notes = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/notes' }),
   schema: z.object({
     title: z.string(),
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -42,4 +42,4 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { bio, pages, projects, posts };
+export const collections = { bio, pages, projects, notes };

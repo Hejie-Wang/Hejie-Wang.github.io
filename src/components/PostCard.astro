@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'notes'>['data'];
+}
+
+const { post } = Astro.props;
+---
+
+<li>
+  <time class="meta" datetime={post.date}>{post.date}</time>
+  <h2><a href={post.permalink}>{post.title}</a></h2>
+  {post.description && <p class="meta">{post.description}</p>}
+</li>

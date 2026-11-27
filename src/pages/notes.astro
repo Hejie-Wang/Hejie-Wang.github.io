@@ -1,0 +1,12 @@
+---
+import NotesList from '../components/NotesList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { listPosts, postYears } from '../utils/posts';
+
+const posts = await listPosts();
+---
+
+<BaseLayout title="笔记">
+  <h1>笔记</h1>
+  <NotesList posts={posts} years={postYears(posts)} />
+</BaseLayout>
