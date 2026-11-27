@@ -24,7 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {Astro.response.status === 404
       ? <meta name="robots" content="noindex" />
       : <link rel="canonical" href={canonical} />}
-    <link rel="icon" href="/assets/img/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/feed.xml" />
     <title>{title} · {SITE.name}</title>
   </head>

@@ -22,8 +22,8 @@ npm run dev
 | `src/content/bio.md` | 个人简介、头像、院校和近期动态 |
 | `src/content/about.md` | 教育、访学、实习和奖项 |
 | `src/content/projects/` | 项目简介、排序和资源链接 |
-| `src/content/notes/` | 技术笔记及文章元数据 |
-| `src/pages/` | 首页、研究、笔记和关于页等路由 |
+| `src/content/blogs/` | 博客文章及文章元数据 |
+| `src/pages/` | 首页、研究、博客和关于页等路由 |
 | `src/components/` | 导航、页脚、文章摘要等公共组件 |
 | `src/styles/global.css` | 全站样式 |
 | `src/config/site.ts` | 网站名称、联系方式和主导航 |

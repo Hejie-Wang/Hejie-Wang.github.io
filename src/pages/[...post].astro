@@ -15,12 +15,11 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description} section="/notes/">
-  <p class="back"><a href="/notes/">← 笔记</a></p>
+<BaseLayout title={entry.data.title} description={entry.data.description} section="/blogs/">
+  <p class="back"><a href="/blogs/">← 博客</a></p>
   <article>
     <h1>{entry.data.title}</h1>
     <p class="meta"><time datetime={entry.data.date}>{entry.data.date}</time></p>
-    {entry.data.cover && <img class="cover" src={entry.data.cover} alt="" />}
     <div class="prose"><Content /></div>
     {entry.data.tags.length > 0 && (
       <ul class="project-links">

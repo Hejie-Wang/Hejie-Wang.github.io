@@ -6,7 +6,7 @@ permalink: /2025/03/18/My first blog/
 date: '2025-03-18'
 ---
 
-<h1 id="第一篇博客："><a href="#第一篇博客：" class="headerlink" title="第一篇博客："></a>第一篇博客：</h1><h2 id="丁伟的毕业论文（bushi）"><a href="#丁伟的毕业论文（bushi）" class="headerlink" title="丁伟的毕业论文（bushi）"></a><del>丁伟的毕业论文</del>（bushi）</h2><h2 id="如何完善自己的个人博客："><a href="#如何完善自己的个人博客：" class="headerlink" title="如何完善自己的个人博客："></a>如何完善自己的个人博客：</h2><h3 id="一、选择便捷图片上传—从图床做起"><a href="#一、选择便捷图片上传—从图床做起" class="headerlink" title="一、选择便捷图片上传—从图床做起"></a>一、选择便捷图片上传—从图床做起</h3><p><img src="https://cdn.jsdelivr.net/gh/Hejie-Wang/blog-image@master/img/202503180712900.webp"></p>
+<h1 id="第一篇博客："><a href="#第一篇博客：" class="headerlink" title="第一篇博客："></a>第一篇博客：</h1><h2 id="丁伟的毕业论文（bushi）"><a href="#丁伟的毕业论文（bushi）" class="headerlink" title="丁伟的毕业论文（bushi）"></a><del>丁伟的毕业论文</del>（bushi）</h2><h2 id="如何完善自己的个人博客："><a href="#如何完善自己的个人博客：" class="headerlink" title="如何完善自己的个人博客："></a>如何完善自己的个人博客：</h2><h3 id="一、选择便捷图片上传—从图床做起"><a href="#一、选择便捷图片上传—从图床做起" class="headerlink" title="一、选择便捷图片上传—从图床做起"></a>一、选择便捷图片上传—从图床做起</h3><p><img src="/assets/img/blog/first-blog.webp" alt="第一篇博客的图床配图"></p>
 <p>个人采取的搭建方式为：Github+picgo搭建博客图床</p>
 <p>网上有很多搭建图床的教程，这里这里连带自己的实践加摘录别人的内容进行搭建：</p>
 <p>文章附录如下：</p>

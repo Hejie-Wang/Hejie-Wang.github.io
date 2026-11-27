@@ -5,7 +5,7 @@ import { listPosts } from '../utils/posts';
 export async function GET({ site }: APIContext) {
   const paths = [
     '/',
-    '/notes/',
+    '/blogs/',
     '/research/',
     ...(await getCollection('pages')).map(({ id }) => `/${id}/`),
     ...(await getCollection('projects')).map(({ id }) => `/projects/${id}/`),

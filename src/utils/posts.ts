@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 
 export async function listPosts() {
-  return (await getCollection('notes')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+  return (await getCollection('blogs')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 }
 
 export function postYears(posts: Awaited<ReturnType<typeof listPosts>>) {

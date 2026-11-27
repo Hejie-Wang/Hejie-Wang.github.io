@@ -29,8 +29,8 @@ const projects = defineCollection({
   }),
 });
 
-const notes = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/notes' }),
+const blogs = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/blogs' }),
   schema: z.object({
     title: z.string(),
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -42,4 +42,4 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { bio, pages, projects, notes };
+export const collections = { bio, pages, projects, blogs };

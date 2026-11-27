@@ -33,7 +33,7 @@ nav a { color: var(--muted); text-decoration: none; }
 nav a:hover, nav a.active, nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
 .columns { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(2rem, 5vw, 4.25rem); }
 .profile { position: sticky; top: 2rem; align-self: start; }
-.profile > img { display: block; width: 8.25rem; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin-bottom: .9rem; background: var(--surface); }
+.profile > img { display: block; width: 8.25rem; aspect-ratio: 1; object-fit: contain; border: 1px solid var(--line); border-radius: 50%; padding-block: .25rem; margin-bottom: .9rem; background: #fff; }
 .profile > strong { font-size: 1.2rem; }
 .profile p { color: var(--muted); font-size: .9rem; margin: .25rem 0 .7rem; }
 .profile-links, .project-links { display: flex; flex-wrap: wrap; gap: .35rem .9rem; font-size: .9rem; }
@@ -54,7 +54,6 @@ nav a:hover, nav a.active, nav a[aria-current="page"] { color: var(--accent); te
 .archive { margin-bottom: .5rem; font-size: .9rem; }
 .blog-list { margin-top: 0; }
 .blog-list h2 { font-size: 1.1rem; }
-.cover { display: block; max-height: 20rem; width: 100%; object-fit: cover; margin: 1.5rem 0; border-radius: .5rem; }
 
 .prose { overflow-wrap: anywhere; }
 .prose h2, .prose h3 { margin-top: 1.8em; }

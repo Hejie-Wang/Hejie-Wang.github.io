@@ -1,5 +1,5 @@
 ---
-import NotesList from '../../components/NotesList.astro';
+import BlogsList from '../../components/BlogsList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { listPosts, postYears, topicSlug } from '../../utils/posts';
 
@@ -28,8 +28,8 @@ export async function getStaticPaths() {
 const { label, posts, years } = Astro.props;
 ---
 
-<BaseLayout title={label} section="/notes/">
-  <p class="back"><a href="/notes/">← 全部笔记</a></p>
+<BaseLayout title={label} section="/blogs/">
+  <p class="back"><a href="/blogs/">← 全部博客</a></p>
   <h1>{label}</h1>
-  <NotesList posts={posts} years={years} activeYear={Astro.params.filter} />
+  <BlogsList posts={posts} years={years} activeYear={Astro.params.filter} />
 </BaseLayout>

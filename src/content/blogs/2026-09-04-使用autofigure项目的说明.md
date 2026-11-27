@@ -190,28 +190,29 @@ SAM3 API Key： xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx(填入你自己的Roboflow API 
 
 ## 使用方法
 
-随便找了一段论文的方法论部分文本，作为示例，选择了论文《Mastering the game of Go with deep neural networks and tree search》，其方法部分如下：
-
-```text
-根据论文《Mastering the game of Go with deep neural networks and tree search》，AlphaGo 的核心研究方法结合了深度神经网络和蒙特卡洛树搜索（MCTS）。
-
-### 核心研究方法
-
-AlphaGo 的方法主要包括以下几个阶段：
+以论文 [Mastering the game of Go with deep neural networks and tree search](https://doi.org/10.1038/nature16961) 的方法摘要为示例。AlphaGo 结合了深度神经网络和蒙特卡洛树搜索（MCTS），主要包括以下几个阶段。
 
 1.  **监督学习（SL）策略网络训练**：
     *   首先，通过监督学习训练一个策略网络 $p_\sigma$ 来预测人类专家的走法。
     *   这个网络使用卷积层和整流非线性激活函数，最终通过 softmax 层输出所有合法走法的概率分布。
     *   训练数据来自 KGS 围棋服务器的 3000 万个局面，预测准确率达到 57.0%。
     *   **核心公式**：
-        $$ \Delta\sigma\propto\frac{\partial\log p_{\sigma}(a\mid s)}{\partial\sigma} $$
+
+        $$
+        \Delta\sigma\propto\frac{\partial\log p_{\sigma}(a\mid s)}{\partial\sigma}
+        $$
+
         这个公式表示通过随机梯度上升来最大化人类走法 $a$ 在给定状态 $s$ 下的对数似然来更新策略网络 $p_\sigma$ 的权重 $\sigma$。
 
 2.  **强化学习（RL）策略网络训练**：
     *   在 SL 策略网络的基础上，通过策略梯度强化学习训练一个 RL 策略网络 $p_\rho$。
     *   该网络通过自我对弈来优化最终的胜负结果，而不是仅仅最大化预测准确率。
     *   **核心公式**：
-        $$ \Delta\rho\propto\frac{\partial\log p_{\rho}(a_{t}\mid s_{t})}{\partial\rho}z_{t} $$
+
+        $$
+        \Delta\rho\propto\frac{\partial\log p_{\rho}(a_{t}\mid s_{t})}{\partial\rho}z_{t}
+        $$
+
         这个公式表示通过随机梯度上升来更新 RL 策略网络 $p_\rho$ 的权重 $\rho$，以最大化在时间步 $t$ 选择动作 $a_t$ 并在状态 $s_t$ 下的预期结果 $z_t$。
 
 3.  **价值网络（Value Network）训练**：
@@ -219,7 +220,11 @@ AlphaGo 的方法主要包括以下几个阶段：
     *   该网络与策略网络结构相似，但输出的是一个单一的胜负预测值，而不是概率分布。
     *   为了避免过拟合，训练数据来自 3000 万个独立的自我对弈局面。
     *   **核心公式**：
-        $$ \varDelta\theta\propto\frac{\partial\nu_{\theta}(s)}{\partial\theta}(z-\nu_{\theta}(s)) $$
+
+        $$
+        \Delta\theta\propto\frac{\partial v_{\theta}(s)}{\partial\theta}(z-v_{\theta}(s))
+        $$
+
         这个公式表示通过随机梯度下降来更新价值网络 $v_\theta$ 的权重 $\theta$，以最小化预测值 $v_\theta(s)$ 与实际结果 $z$ 之间的均方误差。
 
 4.  **结合蒙特卡洛树搜索（MCTS）**：
@@ -228,13 +233,22 @@ AlphaGo 的方法主要包括以下几个阶段：
     *   叶子节点会通过策略网络进行扩展，并由价值网络和快速走子策略的蒙特卡洛模拟进行评估。
     *   动作价值 $Q$ 会根据所有评估结果进行更新。
     *   **核心公式**：
-        $$ a_{t}=\operatorname{a r g m a x}(Q(s_{t},a)+u(s_{t},a)) $$
-        $$ u(s,a)\propto\frac{P(s,a)}{1+N(s,a)} $$
+
+        $$
+        a_{t}=\operatorname*{arg\,max}_{a}\bigl(Q(s_{t},a)+u(s_{t},a)\bigr)
+        $$
+
+        $$
+        u(s,a)\propto\frac{P(s,a)}{1+N(s,a)}
+        $$
+
         第一个公式表示在时间步 $t$ 选择动作 $a_t$ 以最大化动作价值 $Q(s_t, a)$ 加上一个探索奖励 $u(s_t, a)$。第二个公式表示探索奖励 $u(s,a)$ 与先验概率 $P(s,a)$ 成正比，并随着对该动作的访问次数 $N(s,a)$ 增加而衰减，以鼓励探索。
-        $$ V(s_{L})=(1-\lambda)v_{\theta}(s_{L})+\lambda z_{L} $$
+
+        $$
+        V(s_{L})=(1-\lambda)v_{\theta}(s_{L})+\lambda z_{L}
+        $$
+
         这个公式表示叶子节点 $s_L$ 的评估 $V(s_L)$ 是价值网络预测 $v_\theta(s_L)$ 和快速走子策略模拟结果 $z_L$ 的加权平均，其中 $\lambda$ 是混合参数。
-        $$ \begin{aligned}N(s,a)=&amp;\sum_{i=1}^{n}1
-```
 
 生成效果如图
 

@@ -7,7 +7,7 @@ cover: /assets/img/blog/covers/agent-sandbox.webp
 date: '2026-08-15'
 ---
 
-<p><img src="/assets/img/blog/Agent-and-Sandbox/image-2.png"></p>
+![Agent 与 Sandbox 示意图](/assets/img/blog/Agent-and-Sandbox/image-2.png)
 <h2 id="问题描述："><a href="#问题描述：" class="headerlink" title="问题描述："></a>问题描述：</h2>
 <p>在使用 Claude Code / Codex / Harness 过程中，发现 WSL 侧文件夹无法很好执行命令行命令，故记录本博客</p>
 <h2 id="症候描述："><a href="#症候描述：" class="headerlink" title="症候描述："></a>症候描述：</h2>

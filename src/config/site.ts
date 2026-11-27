@@ -8,6 +8,6 @@ export const SITE = {
 export const NAV_LINKS = [
   { label: '首页', href: '/' },
   { label: '研究', href: '/research/' },
-  { label: '笔记', href: '/notes/' },
+  { label: '博客', href: '/blogs/' },
   { label: '关于我', href: '/about/' },
 ];
