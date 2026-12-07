@@ -80,7 +80,13 @@ nav a:hover, nav a.active, nav a[aria-current="page"] { color: var(--accent); te
 .prose iframe { max-width: 100%; }
 
 
+/* 图片点击悬浮放大（Lightbox） */
+.prose img { cursor: zoom-in; }
 
+.lightbox { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: rgba(16, 22, 28, .82); opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease; cursor: zoom-out; }
+.lightbox.open { opacity: 1; visibility: visible; }
+.lightbox img { max-width: min(92vw, 72rem); max-height: 88vh; background: #fff; border-radius: .25rem; box-shadow: 0 .5rem 3rem rgba(0, 0, 0, .4); transform: scale(.96); transition: transform .2s ease; cursor: zoom-out; }
+.lightbox.open img { transform: scale(1); }
 
 @media (max-width: 42rem) {
   .columns { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
