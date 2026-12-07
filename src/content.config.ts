@@ -25,6 +25,7 @@ const projects = defineCollection({
     role: z.string(),
     summary: z.string(),
     order: z.number(),
+    table: z.string().optional(),
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
   }),
 });

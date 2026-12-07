@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import ProjectLinks from '../../components/ProjectLinks.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CimResultsTable from '../../content/projects/assets/hybrid-scheduling/CimResultsTable.astro';
+import 'katex/dist/katex.min.css';
 
 export async function getStaticPaths() {
   return (await getCollection('projects')).map((entry) => ({
@@ -18,6 +20,9 @@ const { Content } = await render(entry);
   <p class="back"><a href="/research/">← 研究项目</a></p>
   <h1>{entry.data.title}</h1>
   <p class="meta">{entry.data.dates} · {entry.data.role}</p>
-  <div class="prose"><Content /></div>
+  <div class="prose latex">
+    <Content />
+    {entry.data.table === 'cim-results' && <CimResultsTable />}
+  </div>
   <ProjectLinks links={entry.data.links} />
 </BaseLayout>

@@ -82,6 +82,30 @@ nav a:hover, nav a.active, nav a[aria-current="page"] { color: var(--accent); te
 .prose th { background: var(--surface); }
 .prose iframe { max-width: 100%; }
 
+/* LaTeX 风格排版（项目页 .prose.latex） */
+.prose.latex { font-family: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif; font-size: 1.02rem; }
+.prose.latex h2, .prose.latex h3 { font-weight: 700; }
+.prose.latex strong { font-weight: 700; }
+.prose.latex img { display: block; margin-inline: auto; }
+.prose.latex p:has(> img:only-child) { margin: 1.4rem 0 .3rem; text-align: center; }
+.prose.latex p:has(> img:only-child) + p { text-align: center; color: var(--muted); font-size: .88rem; margin: 0 0 1.4rem; }
+/* 三线表样式包：.tbl 基础类 + .tbl-sm/.tbl-xs 尺寸修饰类（.prose.latex 内表格自动套用同一套样式） */
+.prose.latex table, .tbl { margin: 1.4rem auto; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.tbl { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; padding-bottom: .4rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.tbl::-webkit-scrollbar { height: .35rem; }
+.tbl::-webkit-scrollbar-track { background: transparent; }
+.tbl::-webkit-scrollbar-thumb { background: var(--line); border-radius: .2rem; }
+.tbl th, .tbl td { white-space: nowrap; }
+.prose.latex th, .prose.latex td, .tbl th, .tbl td { border: none; padding: .4rem .8rem; text-align: center; }
+.prose.latex th, .tbl th { background: none; }
+.prose.latex thead th, .tbl thead th { font-weight: 700; }
+.prose.latex thead tr:last-child th, .tbl thead tr:last-child th { border-bottom: 1px solid var(--ink); }
+.prose.latex th:first-child, .prose.latex td:first-child, .tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl-sm { font-size: .85rem; }
+.tbl-sm th, .tbl-sm td { padding: .3rem .55rem; }
+.tbl-xs { font-size: .78rem; }
+.tbl-xs th, .tbl-xs td { padding: .25rem .45rem; }
+.prose.latex .katex-display { margin: 1.1rem 0; }
 
 /* 图片点击悬浮放大（Lightbox） */
 .prose img { cursor: zoom-in; }
