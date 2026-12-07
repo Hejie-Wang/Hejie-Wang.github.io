@@ -71,7 +71,10 @@ nav a:hover, nav a.active, nav a[aria-current="page"] { color: var(--accent); te
 .prose { overflow-wrap: anywhere; }
 .prose h2, .prose h3 { margin-top: 1.8em; }
 .prose blockquote { margin-left: 0; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--muted); }
-.prose pre, .prose .katex-display { max-width: 100%; overflow: auto; }
+.prose pre { max-width: 100%; overflow: auto; }
+.prose { counter-reset: equation; }
+.prose .katex-display { position: relative; counter-increment: equation; }
+.prose .katex-display::after { content: "(" counter(equation) ")"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--muted); }
 .prose pre { padding: .9rem; border-radius: .3rem; }
 .prose :not(pre) > code { background: var(--surface); padding: .1em .25em; }
 .prose table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; }

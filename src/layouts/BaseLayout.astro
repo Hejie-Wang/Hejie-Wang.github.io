@@ -3,6 +3,7 @@ import Profile from '../components/Profile.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Lightbox from '../components/Lightbox.astro';
+import MathScale from '../components/MathScale.astro';
 import { SITE } from '../config/site';
 import '../styles/global.css';
 
@@ -38,5 +39,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </div>
     <Footer />
     <Lightbox />
+    <MathScale />
   </body>
 </html>

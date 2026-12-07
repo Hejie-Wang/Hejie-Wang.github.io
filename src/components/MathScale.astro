@@ -1,0 +1,16 @@
+<script>
+  function fitDisplayMath() {
+    document.querySelectorAll('.katex-display > .katex').forEach((el) => {
+      if (!el.dataset.naturalWidth) {
+        el.style.zoom = '';
+        el.dataset.naturalWidth = String(el.scrollWidth);
+      }
+      const parent = el.parentElement;
+      const ratio = parent.clientWidth / Number(el.dataset.naturalWidth);
+      el.style.zoom = ratio < 1 ? String(ratio) : '';
+    });
+  }
+
+  fitDisplayMath();
+  window.addEventListener('resize', fitDisplayMath);
+</script>
