@@ -85,7 +85,12 @@ nav a:hover, nav a.active, nav a[aria-current="page"] { color: var(--accent); te
 
 /* 图片点击悬浮放大（Lightbox） */
 .prose img { cursor: zoom-in; }
+.prose video { display: block; margin: 1.4rem auto; }
 
+/* 媒体尺寸控制：图片宽度由 markdown 图片 title 控制（如 "600px"、"70%"），
+   解析见 astro.config.mjs 的 rehypeMediaSize 插件；
+   视频原始宽高比不一致时，用 .vfit 统一高度上限，避免同宽显示高度参差。 */
+.prose.latex video.vfit { width: auto; max-width: 100%; max-height: 24rem; }
 .lightbox { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: rgba(16, 22, 28, .82); opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease; cursor: zoom-out; }
 .lightbox.open { opacity: 1; visibility: visible; }
 .lightbox img { max-width: min(92vw, 72rem); max-height: 88vh; background: #fff; border-radius: .25rem; box-shadow: 0 .5rem 3rem rgba(0, 0, 0, .4); transform: scale(.96); transition: transform .2s ease; cursor: zoom-out; }
