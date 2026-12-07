@@ -34,8 +34,10 @@ nav a:hover, nav a.active, nav a[aria-current="page"] { color: var(--accent); te
 .columns { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(2rem, 5vw, 4.25rem); }
 .profile { position: sticky; top: 2rem; align-self: start; }
 .profile > img { display: block; width: 8.25rem; aspect-ratio: 1; object-fit: contain; border: 1px solid var(--line); border-radius: 50%; padding-block: .25rem; margin-bottom: .9rem; background: #fff; }
-.profile > strong { font-size: 1.2rem; }
-.profile p { color: var(--muted); font-size: .9rem; margin: .25rem 0 .7rem; }
+.profile > strong { display: block; font-size: 1.2rem; line-height: 1.3; margin-bottom: .35rem; }
+.profile p { color: var(--muted); font-size: .9rem; line-height: 1.4; margin: 0; }
+.profile p + p { margin-top: .2rem; }
+.profile-links { margin-top: .7rem; }
 .profile-links, .project-links { display: flex; flex-wrap: wrap; gap: .35rem .9rem; font-size: .9rem; }
 .footer { border-top: 1px solid var(--line); padding-block: 1rem 2rem; color: var(--muted); font-size: .85rem; }
 .skip { position: absolute; top: .5rem; left: .5rem; background: var(--paper); padding: .25rem .5rem; }

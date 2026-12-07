@@ -1,6 +1,7 @@
 ---
 avatar: /assets/img/prof_pic.jpg
-affiliation: 西北工业大学航空学院  控制科学与工程
+affiliation1: 西北工业大学航空学院
+affiliation2: 控制科学与工程
 updates:
 - date: 2026-11
   text: 参加挑战杯「揭榜挂帅」人工智能擂台赛主赛道，共同完成 DIY-AGENT 长程智能体协作项目设计。

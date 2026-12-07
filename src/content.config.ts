@@ -6,7 +6,8 @@ const bio = defineCollection({
   loader: glob({ pattern: 'bio.md', base: './src/content' }),
   schema: z.object({
     avatar: z.string(),
-    affiliation: z.string(),
+    affiliation1: z.string(),
+    affiliation2: z.string(),
     updates: z.array(z.object({ date: z.string(), text: z.string() })),
   }),
 });

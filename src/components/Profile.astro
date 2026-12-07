@@ -9,7 +9,8 @@ if (!bio) throw new Error('Missing src/content/bio.md');
 <aside class="profile">
   <img src={bio.data.avatar} alt={SITE.name} width="132" height="132" />
   <strong>{SITE.name}</strong>
-  <p>{bio.data.affiliation}</p>
+  <p>{bio.data.affiliation1}</p>
+  <p>{bio.data.affiliation2}</p>
   <div class="profile-links">
     <a href={`mailto:${SITE.email}`}>邮箱</a>
     <a href={SITE.github}>GitHub</a>
