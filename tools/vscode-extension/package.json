@@ -1,0 +1,235 @@
+{
+  "name": "blog-publisher",
+  "displayName": "学术主页工作台",
+  "description": "为 Astro 学术主页准备的工作台：新建博客文章、研究项目与首页动态，插入配图，校验内容，本地预览，一键发布。",
+  "version": "1.0.0",
+  "publisher": "hejie-wang",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "astro",
+    "academic",
+    "blog",
+    "markdown",
+    "publish"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "academicHome",
+          "title": "学术主页",
+          "icon": "media/home.svg"
+        }
+      ]
+    },
+    "views": {
+      "academicHome": [
+        {
+          "id": "academicHome.sidebar",
+          "name": "工作台"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "academicHome.sidebar",
+        "contents": "还没有打开学术主页仓库。\n用 VS Code 打开 Hejie-Wang.github.io 这个文件夹后，这里会出现新建内容、校验、预览和发布入口。\n[打开文件夹](command:vscode.openFolder)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "academicHome.newBlog",
+        "title": "学术主页：新建博客文章",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "academicHome.newProject",
+        "title": "学术主页：新建研究项目",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "academicHome.addUpdate",
+        "title": "学术主页：追加首页动态",
+        "icon": "$(megaphone)"
+      },
+      {
+        "command": "academicHome.insertImage",
+        "title": "学术主页：插入图片到当前文章",
+        "icon": "$(file-media)"
+      },
+      {
+        "command": "academicHome.editTags",
+        "title": "学术主页：选择标签和分类",
+        "icon": "$(tag)"
+      },
+      {
+        "command": "academicHome.validate",
+        "title": "学术主页：校验内容",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "academicHome.preview",
+        "title": "学术主页：本地预览",
+        "icon": "$(play)"
+      },
+      {
+        "command": "academicHome.build",
+        "title": "学术主页：构建检查",
+        "icon": "$(package)"
+      },
+      {
+        "command": "academicHome.publish",
+        "title": "学术主页：发布上线",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "academicHome.openSite",
+        "title": "学术主页：打开站点首页",
+        "icon": "$(home)"
+      },
+      {
+        "command": "academicHome.openPost",
+        "title": "学术主页：打开当前内容的线上页面",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "academicHome.openSource",
+        "title": "学术主页：打开当前内容的 GitHub 源码",
+        "icon": "$(github)"
+      },
+      {
+        "command": "academicHome.openActions",
+        "title": "学术主页：打开 Actions 构建记录",
+        "icon": "$(history)"
+      },
+      {
+        "command": "academicHome.openRepo",
+        "title": "学术主页：打开 GitHub 仓库",
+        "icon": "$(repo)"
+      },
+      {
+        "command": "academicHome.refresh",
+        "title": "学术主页：刷新侧边栏",
+        "icon": "$(refresh)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "academicHome.publish",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p"
+      },
+      {
+        "command": "academicHome.newBlog",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "academicHome.publish",
+          "when": "view == academicHome.sidebar",
+          "group": "navigation@1"
+        },
+        {
+          "command": "academicHome.newBlog",
+          "when": "view == academicHome.sidebar",
+          "group": "navigation@2"
+        },
+        {
+          "command": "academicHome.refresh",
+          "when": "view == academicHome.sidebar",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "academicHome.newBlog"
+        },
+        {
+          "command": "academicHome.newProject"
+        },
+        {
+          "command": "academicHome.addUpdate"
+        },
+        {
+          "command": "academicHome.insertImage"
+        },
+        {
+          "command": "academicHome.editTags"
+        },
+        {
+          "command": "academicHome.validate"
+        },
+        {
+          "command": "academicHome.preview"
+        },
+        {
+          "command": "academicHome.build"
+        },
+        {
+          "command": "academicHome.publish"
+        },
+        {
+          "command": "academicHome.openSite"
+        },
+        {
+          "command": "academicHome.openPost"
+        },
+        {
+          "command": "academicHome.openSource"
+        },
+        {
+          "command": "academicHome.openActions"
+        },
+        {
+          "command": "academicHome.openRepo"
+        },
+        {
+          "command": "academicHome.refresh"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "学术主页工作台",
+      "properties": {
+        "academicHome.siteUrl": {
+          "type": "string",
+          "default": "https://hejie-wang.github.io",
+          "description": "站点根地址，用于拼出当前文章、项目和页面的线上地址。"
+        },
+        "academicHome.remote": {
+          "type": "string",
+          "default": "origin",
+          "description": "发布时推送使用的 git 远端名。"
+        },
+        "academicHome.branch": {
+          "type": "string",
+          "default": "master",
+          "description": "发布时推送使用的分支名，推送后由 GitHub Actions 构建部署。"
+        },
+        "academicHome.validateBeforePublish": {
+          "type": "boolean",
+          "default": true,
+          "description": "发布前先校验内容；校验出错时会先询问是否继续。"
+        },
+        "academicHome.openAfterCreate": {
+          "type": "boolean",
+          "default": true,
+          "description": "新建内容后自动在编辑器里打开。"
+        }
+      }
+    }
+  }
+}
