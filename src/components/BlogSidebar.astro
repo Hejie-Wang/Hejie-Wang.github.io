@@ -1,0 +1,49 @@
+---
+import type { MarkdownHeading } from 'astro';
+import Profile from './Profile.astro';
+import { listPosts } from '../utils/posts';
+
+interface Props {
+  headings?: MarkdownHeading[];
+  years?: string[];
+  activeYear?: string;
+}
+
+const { headings = [], years, activeYear } = Astro.props;
+const recent = (await listPosts()).slice(0, 5);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<div class="blog-side">
+  <Profile />
+  <nav class="side-card" aria-label="目录">
+    <h2>目录</h2>
+    <ul class="toc">
+      {toc.length > 0 ? (
+        toc.map((h) => (
+          <li class={h.depth === 3 ? 'toc-sub' : undefined}>
+            <a href={`#${h.slug}`}>{h.text}</a>
+          </li>
+        ))
+      ) : (
+        <>
+          <li><a href="/blogs/" aria-current={!activeYear ? 'page' : undefined}>全部文章</a></li>
+          {years?.map((year) => (
+            <li><a href={`/blog/${year}/`} aria-current={activeYear === year ? 'page' : undefined}>{year}</a></li>
+          ))}
+        </>
+      )}
+    </ul>
+  </nav>
+  <nav class="side-card" aria-label="最新文章">
+    <h2>最新文章</h2>
+    <ul class="recent">
+      {recent.map(({ data }) => (
+        <li>
+          <a href={data.permalink}>{data.title}</a>
+          <time datetime={data.date}>{data.date}</time>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>

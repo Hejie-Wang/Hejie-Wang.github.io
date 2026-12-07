@@ -31,8 +31,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <a class="skip" href="#main">跳转到正文</a>
     <Header section={section} />
-    <div class="frame columns">
-      <Profile />
+    <div class:list={['frame columns', { 'blog-columns': Astro.slots.has('sidebar') }]}>
+      <slot name="sidebar"><Profile /></slot>
       <main id="main"><slot /></main>
     </div>
     <Footer />

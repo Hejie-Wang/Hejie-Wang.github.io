@@ -1,5 +1,6 @@
 ---
 import BlogsList from '../components/BlogsList.astro';
+import BlogSidebar from '../components/BlogSidebar.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { listPosts, postYears } from '../utils/posts';
 
@@ -7,6 +8,7 @@ const posts = await listPosts();
 ---
 
 <BaseLayout title="博客">
+  <BlogSidebar slot="sidebar" years={postYears(posts)} />
   <h1>博客</h1>
   <BlogsList posts={posts} years={postYears(posts)} />
 </BaseLayout>
