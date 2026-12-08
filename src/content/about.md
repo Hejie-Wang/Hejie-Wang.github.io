@@ -14,7 +14,7 @@ title: 关于我
 ## 奖项与荣誉
 
 <ul class="cv-list">
-<li><time>2026-10</time><span>国家奖学金、西北工业大学一等奖学金</span></li>
+<li><time>2026-10</time><span>国家奖学金、西北工业大学一等奖学金、学业先进个人</span></li>
 <li><time>2026-05</time><span>优秀共青团员</span></li>
 <li><time>2025-10</time><span>国家奖学金、燕宝奖学金、西北工业大学一等奖学金</span></li>
 </ul>
@@ -28,4 +28,5 @@ title: 关于我
 <li><time>2026-08</time><span>全国工业互联网创新大赛，<strong>全国三等奖</strong></span></li>
 <li><time>2026-04</time><span>第十六届 MathorCup 数学应用挑战赛，<strong>全国二等奖</strong></span></li>
 <li><time>2026-02</time><span>国际大学生数学建模竞赛，<strong>Honorable Mention（国际三等奖）</strong></span></li>
+<li><time>2025-02</time><span>国际大学生数学建模竞赛，<strong>Honorable Mention（国际三等奖）</strong></span></li>
 </ul>
