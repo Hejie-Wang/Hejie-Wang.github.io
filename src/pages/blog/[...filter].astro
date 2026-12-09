@@ -31,7 +31,7 @@ const { label, posts, years } = Astro.props;
 
 <BaseLayout title={label} section="/blogs/">
   <BlogSidebar slot="sidebar" years={years} activeYear={Astro.params.filter} />
-  <p class="back"><a href="/blogs/">← 全部博客</a></p>
+  <p class="back"><a href="/blogs/"><span class="back-arrow">←</span>全部博客</a></p>
   <h1>{label}</h1>
   <BlogsList posts={posts} years={years} activeYear={Astro.params.filter} />
 </BaseLayout>
