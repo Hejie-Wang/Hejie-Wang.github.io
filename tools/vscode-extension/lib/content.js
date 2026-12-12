@@ -123,11 +123,30 @@ function toArray(value) {
 
 const IMAGE_MARKDOWN = /!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^"']*["'])?\s*\)/g
 const IMAGE_HTML = /<img[^>]+src=["']([^"']+)["']/gi
+const IMAGE_MARKDOWN_LOOSE = /!\[[^\]]*\]\(([^)\n]+)\)/g
 
 function imageReferences(body) {
   const found = []
   for (const match of body.matchAll(IMAGE_MARKDOWN)) found.push(match[1])
   for (const match of body.matchAll(IMAGE_HTML)) found.push(match[1])
+  return found
+}
+
+/**
+ * 找出 Markdown 图片语法本身已经失效的引用。
+ * 典型场景：Windows 截图叫「屏幕截图 2026-12-12 122820.png」，地址里带空格，
+ * `![说明](地址 "宽度")` 会被整段当成普通文字，图片永远不渲染。
+ * 写成 `<地址 带空格.png>`（尖括号包裹）或 %20 是合法的，不算问题。
+ */
+function brokenImageReferences(body) {
+  const found = []
+  for (const match of body.matchAll(IMAGE_MARKDOWN_LOOSE)) {
+    let inner = match[1].trim()
+    const title = /\s+(?:"[^"]*"|'[^']*')$/.exec(inner)
+    if (title) inner = inner.slice(0, title.index).trim()
+    if (!inner || inner.startsWith('<') || /%20/i.test(inner)) continue
+    if (/\s/.test(inner)) found.push(inner)
+  }
   return found
 }
 
@@ -206,6 +225,14 @@ function validate(root) {
       }
     }
 
+    for (const reference of brokenImageReferences(blog.body)) {
+      add(
+        'error',
+        rel(file),
+        `图片地址里有空格，Markdown 会把它当成普通文字、图片不渲染：${reference}；用「插入图片」重新插入会自动改名为 image、image-1 …`
+      )
+    }
+
     for (const reference of imageReferences(blog.body)) {
       const target = resolveAsset(root, file, reference)
       if (!target) continue
@@ -246,6 +273,14 @@ function validate(root) {
           add('error', rel(file), `links 第 ${index + 1} 项需要 label 和 url`)
         }
       }
+    }
+
+    for (const reference of brokenImageReferences(project.body)) {
+      add(
+        'error',
+        rel(file),
+        `图片地址里有空格，Markdown 会把它当成普通文字、图片不渲染：${reference}；用「插入图片」重新插入会自动改名为 image、image-1 …`
+      )
     }
 
     for (const reference of imageReferences(project.body)) {
@@ -343,4 +378,5 @@ module.exports = {
   readDocument,
   resolveAsset,
   imageReferences,
+  brokenImageReferences,
 }

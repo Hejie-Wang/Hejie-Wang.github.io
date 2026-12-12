@@ -101,6 +101,21 @@ function uniquePath(directory, name) {
   return candidate
 }
 
+/**
+ * 配图统一命名成 image、image-1、image-2 …
+ * 原因：截图默认名字形如「屏幕截图 2026-12-12 122820.png」，URL 里的空格会让
+ * Markdown 图片语法整段失效，图片在网页里不会渲染；改成纯 ASCII 名字最省心。
+ */
+function nextImagePath(directory, extension) {
+  const used = new Set(
+    fs.readdirSync(directory).map((name) => path.basename(name, path.extname(name)).toLowerCase())
+  )
+  if (!used.has('image')) return path.join(directory, `image${extension}`)
+  let index = 1
+  while (used.has(`image-${index}`)) index += 1
+  return path.join(directory, `image-${index}${extension}`)
+}
+
 /* ------------------------------------------------------------------ 新建内容 */
 
 async function newBlog() {
@@ -457,7 +472,8 @@ async function insertImage() {
       : path.join(root, content.PROJECTS_DIR, 'assets', classification.id)
   fs.mkdirSync(directory, { recursive: true })
 
-  const destination = uniquePath(directory, path.basename(source))
+  const extension = path.extname(source).toLowerCase() || '.png'
+  const destination = nextImagePath(directory, extension)
   fs.copyFileSync(source, destination)
 
   const fileName = path.basename(destination)
@@ -474,7 +490,11 @@ async function insertImage() {
 
   log(`插入图片 ${reference}`)
   provider.refresh()
-  vscode.window.showInformationMessage(`已插入图片：${path.relative(root, destination)}`)
+  const original = path.basename(source)
+  const renamed = original === fileName ? '' : `（${original} → ${fileName}）`
+  vscode.window.showInformationMessage(
+    `已插入图片：${path.relative(root, destination)}${renamed}`
+  )
 }
 
 /* ------------------------------------------------------------------ 校验 */
