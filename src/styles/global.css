@@ -116,7 +116,17 @@ nav a:hover, nav a.active, nav a[aria-current="page"] { color: var(--accent); te
 .prose .katex-display::after { content: "(" counter(equation) ")"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--muted); }
 .prose pre { padding: .9rem; border-radius: .3rem; }
 .prose :not(pre) > code { background: var(--surface); padding: .1em .25em; }
-.prose table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+/* 图表题注：图注在图下、表题在表上，均为小字居中；编号由构建自动生成 */
+.prose figure.fig { width: fit-content; max-width: 100%; margin: 1.6rem auto; }
+.prose figure.fig > img { display: block; margin-inline: auto; }
+.prose figcaption { margin-top: .5rem; text-align: center; font-size: .85rem; line-height: 1.55; color: var(--muted); }
+.prose .table-wrap { margin: 1.6rem 0; max-width: 100%; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.prose .table-wrap::-webkit-scrollbar { height: .35rem; }
+.prose .table-wrap::-webkit-scrollbar-track { background: transparent; }
+.prose .table-wrap::-webkit-scrollbar-thumb { background: var(--line); border-radius: .2rem; }
+.prose table { border-collapse: collapse; }
+.prose table caption { caption-side: top; text-align: center; font-size: .85rem; line-height: 1.55; color: var(--muted); padding: 0 0 .5rem; }
+.prose .table-wrap > table { display: table; width: 100%; margin: 0; }
 .prose th, .prose td { padding: .45rem .7rem; border: 1px solid var(--line); text-align: left; }
 .prose th { background: var(--surface); }
 .prose iframe { max-width: 100%; }
@@ -126,8 +136,7 @@ nav a:hover, nav a.active, nav a[aria-current="page"] { color: var(--accent); te
 .prose.latex h2, .prose.latex h3 { font-weight: 700; }
 .prose.latex strong { font-weight: 700; }
 .prose.latex img { display: block; margin-inline: auto; }
-.prose.latex p:has(> img:only-child) { margin: 1.4rem 0 .3rem; text-align: center; }
-.prose.latex p:has(> img:only-child) + p { text-align: center; color: var(--muted); font-size: .88rem; margin: 0 0 1.4rem; }
+.prose.latex figure.fig { margin: 1.4rem auto .3rem; }
 /* 三线表样式包：.tbl 基础类 + .tbl-sm/.tbl-xs 尺寸修饰类（.prose.latex 内表格自动套用同一套样式） */
 .prose.latex table, .tbl { margin: 1.4rem auto; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-size: .92rem; font-variant-numeric: tabular-nums; }
 .tbl { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; padding-bottom: .4rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
